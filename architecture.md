@@ -3,19 +3,28 @@
 ## Configuração e Build
 - **Build System:** Gradle (`build.gradle.kts`, `settings.gradle.kts`)
 - **Java:** 27 (toolchain Gradle)
-- **Plugin Hytale:** `dev.scaffoldit` (`0.2.+`), patchline `pre-release`, versão `latest`
+- **Plugin Hytale:** `dev.scaffoldit` (`0.2.+`), patchline `pre-release`, versão `latest` (resolvido como `0.9.0-pre.2`)
 - **Manifest:**
   - `Group`: `Hyn4`
   - `Name`: `Trip`
   - `Main`: `com.hyn4.trip.TripMod`
 
 ## Estrutura de Pacotes (`src/main/java/com/hyn4/trip/`)
-- `com.hyn4.trip` — Ponto de entrada do mod (`TripMod.java`).
-- *(Planejado)* `components` — Componentes ECS por jogador (ex.: `TripComponent` guardando estado caído, timers, cooldown e embalo).
-- *(Planejado)* `systems` — Sistemas ECS (`PlayerJoinSystem`, `TripChanceSystem`, `TripStateSystem`).
-- *(Planejado)* `events` / `handlers` — Eventos de início e fim de tropeço (permitindo integração com outros mods).
-- *(Planejado)* `commands` — Comandos de teste e configuração (`/trip`).
+
+| Pacote | Papel | Classes |
+| --- | --- | --- |
+| `com.hyn4.trip` | Ponto de entrada do mod | `TripMod` |
+| `config` | Configuração nativa via `BuilderCodec` e `JavaPlugin.withConfig` | `TripConfig` |
+| `components` | Componentes ECS por jogador (multiplayer-safe) | `TripComponent` |
+| `events` | Eventos públicos canceláveis para integração com outros mods | `PlayerTripEvent` |
+| `systems` | Sistemas ECS de ciclo de vida e ticking | `PlayerJoinSystem`, `TripSystem` |
+| `commands` | Comandos `/trip` (`now`, `toggle`, `status`) | `TripCommand`, `TripNowCommand`, `TripToggleCommand`, `TripStatusCommand` |
+| `utils` | Matemática pura, lookup de blocos e feedback nativo | `TripPhysicsMath`, `WorldSurfaceHelper`, `TripFeedbackHelper` |
+
+## Testes (`src/test/java/com/hyn4/trip/`)
+- `utils/TripPhysicsMathTest.java` — Classificação de superfícies, multiplicadores, invariância temporal de probabilidade e decaimento de velocidade.
+- `config/TripConfigTest.java` — Valores padrão e sanitização de parâmetros.
 
 ## Recursos (`src/main/resources/`)
 - `manifest.json`
-- *(Planejado)* `Common/` e `Server/` — Sons, partículas e animações de tropeço/queda.
+- Feedback audiovisual na v1 usa `BlockParticleSet` e `BlockSoundSet` nativos dos blocos do Hytale, com suporte a overrides opcionais no `config.json`.

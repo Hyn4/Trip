@@ -1,10 +1,18 @@
-# Backlog — Trip
+# Backlog — Trip (v1)
 
-## Fundação & Mecânica Principal
-- [ ] Definir parâmetros iniciais com o usuário (chance, cooldown, duração da incapacitação, multiplicador de embalo, gatilhos).
-- [ ] Criar `TripComponent` e `PlayerJoinSystem` para anexar estado de tropeço aos jogadores.
-- [ ] Implementar detecção de movimento/corrida no chão e sorteio aleatório de tropeço com cooldown.
-- [ ] Implementar estado de queda/incapacitação (restrição de movimento via `MovementManager`, preservação de velocidade/impulso horizontal, timer de recuperação).
-- [ ] Adicionar feedback audiovisual (animação/pose, som, partículas e/ou efeito de câmera).
-- [ ] Adicionar comandos de debug/teste (`/trip now`, `/trip toggle`, `/trip status`).
-- [ ] Adicionar testes unitários para lógica pura (cálculo de probabilidade, cooldown e preservação de momentum).
+## Concluído na v1
+- [x] Criar `TripConfig` com `BuilderCodec` e `JavaPlugin.withConfig` para leitura/geração automática de `config.json`.
+- [x] Criar `TripComponent` (estado por jogador, multiplayer-safe).
+- [x] Criar `PlayerJoinSystem` para garantir `TripComponent` em todo jogador conectado.
+- [x] Criar `PlayerTripEvent` cancelável (`IEvent<Void>`, `ICancellable`).
+- [x] Implementar `TripPhysicsMath` (classificação de superfícies, multiplicadores, probabilidade invariante a `dt` e decaimento exponencial).
+- [x] Implementar `WorldSurfaceHelper` (lookup do bloco sob o jogador e detecção de parede sólida à frente).
+- [x] Implementar `TripFeedbackHelper` (câmera abaixada, `CameraShakeEffect`, reset via `CameraManager`, partículas e som contextuais via `BlockParticleSet`/`BlockSoundSet` e overrides opcionais).
+- [x] Implementar `TripSystem` em `GatherDamageGroup` com `isParallel() == false`.
+- [x] Implementar comandos `/trip now`, `/trip toggle` e `/trip status`.
+- [x] Criar testes unitários (JUnit 5) para `TripPhysicsMath` e `TripConfig`.
+
+## Próximos Passos / Pós-v1
+- [ ] Testar e calibrar valores de sensação (câmera, `MomentumMultiplier`, `SlideFrictionPerSecond`, `ScrapeDamage` e `WallImpactDamage`) no `devserver`.
+- [ ] Avaliar adição de animação customizada (`.blockyanim`) de queda/levantar.
+- [ ] Avaliar som customizado (`.ogg`) caso os sons nativos do `BlockSoundSet` pareçam sutis demais.
