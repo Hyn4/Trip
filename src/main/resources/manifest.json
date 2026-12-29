@@ -1,0 +1,9 @@
+{
+    "Group": "Hyn4",
+    "Name": "Trip",
+    "Version": "1.0",
+    "Authors": [],
+    "DisabledByDefault": false,
+    "IncludesAssetPack": true,
+    "Main": "com.hyn4.trip.TripMod"
+}
